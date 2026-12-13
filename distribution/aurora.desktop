@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Aurora OS
+Comment=Open the Polaris desktop
+Exec=/usr/local/bin/aurora-session
+Icon=aurora
+Terminal=false
+Categories=System;
+OnlyShowIn=LXQt;
+

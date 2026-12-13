@@ -1,0 +1,29 @@
+#!/bin/sh
+export PATH=/bin:/usr/bin
+/bin/busybox --install -s /bin
+mount -t devtmpfs devtmpfs /dev
+mount -t proc proc /proc
+mount -t sysfs sys /sys
+mkdir -p /dev/shm /run/user/1000
+mount -t tmpfs tmpfs /dev/shm
+chmod 1777 /dev/shm /tmp
+chown 1000:1000 /home/aurora /run/user/1000
+chmod 700 /run/user/1000
+exec >/dev/ttyS0 2>&1
+echo "Aurora OS • Linux $(uname -r)"
+insmod /psmouse.ko
+sleep 2
+dmesg | grep -E "psmouse|serio|i8042"
+chown 1000:1000 /dev/fb0 /dev/input/event* /dev/tty0 /dev/tty1
+cat /proc/fb
+cat /proc/bus/input/devices
+export HOME=/home/aurora USER=aurora XDG_RUNTIME_DIR=/run/user/1000
+export QT_QPA_PLATFORM=linuxfb:tty=/dev/tty1 QT_QUICK_BACKEND=software QT_QPA_FB_NO_LIBINPUT=1
+export QT_QPA_EVDEV_KEYBOARD_PARAMETERS=/dev/input/event1 QT_QPA_EVDEV_MOUSE_PARAMETERS=/dev/input/event2
+export QT_QPA_FONTDIR=/usr/share/fonts FONTCONFIG_FILE=/etc/fonts.conf
+export LANG=C.UTF-8
+cd "$HOME"
+/usr/bin/setpriv --reuid=1000 --regid=1000 --clear-groups /usr/bin/aurora </dev/tty1
+echo "Aurora exited ($?)"
+poweroff -f
+

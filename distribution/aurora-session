@@ -1,0 +1,9 @@
+#!/bin/sh
+export AURORA_SESSION=1
+export QT_QUICK_BACKEND=software
+export QT_QUICK_CONTROLS_STYLE=Fusion
+export QT_QPA_PLATFORM=xcb
+if [ -e /run/live/medium/live/filesystem.squashfs ] && grep -qw 'aurora.install' /proc/cmdline; then
+    set -- --install
+fi
+exec /usr/local/bin/aurora "$@"

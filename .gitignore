@@ -1,0 +1,24 @@
+build/
+.preview/
+*.exe
+*.obj
+__pycache__/
+Virtual Machines/
+*.vmdk
+*.iso
+*.vmem
+*.vmss
+*.lck/
+*.vmsd
+*.nvram
+vmware*.log
+
+*.dpapi
+Show local Aurora test login.cmd
+*.vdi
+*.vbox*
+*.zip
+*.html
+view*.png
+Aurora-OS*.sha256
+NovaOS.cmd

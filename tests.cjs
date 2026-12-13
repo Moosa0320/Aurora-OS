@@ -1,0 +1,18 @@
+const assert=require("node:assert/strict")
+const code=require("node:fs").readFileSync(__dirname+"/Algorithms.js","utf8")
+const A=Function(code+";return {numbers,cpu,pages,disk,banker}")()
+const schedule=(policy,arrivals=[0,0,0,0])=>A.cpu(policy,arrivals,[6,3,5,2],[3,2,1,4],2)
+assert.equal(schedule(0).mean,7.25)
+assert.equal(schedule(1).mean,8.5)
+assert.deepEqual(schedule(2).steps.map(s=>s.job),[3,1,2,0])
+assert.deepEqual(schedule(3).steps.map(s=>s.job),[2,1,0,3])
+assert.equal(schedule(0,[5,5,5,5]).total,21)
+assert.equal(schedule(1,[0,2,4,5]).steps[1].job,1)
+assert.throws(()=>A.numbers("-2 5",6))
+const refs=[7,0,1,2,0,3,0,4,2,3,0,3,2]
+assert.deepEqual([0,1,2].map(p=>A.pages(refs,3,p).faults),[10,9,7])
+const disk=[98,183,37,122,14,124,65,67]
+assert.deepEqual([0,1,2,3].map(p=>A.disk(disk,53,p).distance),[640,236,331,382])
+assert.equal(A.banker([1,1],[[1,0],[0,1]],[[2,1],[1,2]]).safe,true)
+assert.equal(A.banker([0,0],[[1,0],[0,1]],[[2,1],[1,2]]).safe,false)
+console.log("Scheduling, paging, disk and safety checks passed")

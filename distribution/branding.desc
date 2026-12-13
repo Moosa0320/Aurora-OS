@@ -1,0 +1,33 @@
+---
+componentName: aurora
+welcomeStyleCalamares: true
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 800px,580px
+windowPlacement: center
+strings:
+    productName: Aurora OS
+    shortProductName: Aurora
+    version: "1.0"
+    shortVersion: "1.0"
+    versionedName: Aurora OS 1.0 Polaris
+    shortVersionedName: Aurora OS 1.0
+    bootloaderEntryName: Aurora
+    productUrl: https://www.debian.org/
+    supportUrl: https://www.debian.org/support
+    knownIssuesUrl: https://bugs.debian.org/
+    releaseNotesUrl: https://www.debian.org/releases/trixie/releasenotes
+sidebar: widget
+navigation: widget
+images:
+    productLogo: "mark.png"
+    productIcon: "mark.png"
+    productWelcome: "welcome.png"
+slideshow: "show.qml"
+slideshowAPI: 2
+style:
+    SidebarBackground: "#0B1931"
+    SidebarText: "#CCDAF0"
+    SidebarTextCurrent: "#FFFFFF"
+    SidebarBackgroundCurrent: "#13615F"
+

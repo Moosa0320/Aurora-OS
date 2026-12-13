@@ -1,0 +1,6 @@
+*.sh text eol=lf
+*.cmd text eol=crlf
+*.wav binary
+*.png binary
+distribution/* text eol=lf
+distribution/*.png binary

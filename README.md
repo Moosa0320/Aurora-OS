@@ -6,6 +6,21 @@ Aurora OS brings real Linux process management and interactive OS simulations in
 
 ![Aurora installed desktop](distribution/desktop.png)
 
+## Download the installer
+
+Open the [private Polaris release](https://github.com/Moosa0320/Aurora-OS/releases/tag/v1.0.0) while signed in. Expand **Assets** and download all 17 numbered files ending in `.iso.001` through `.iso.017` into one new folder. Keep the filenames unchanged. Allow 10 GB of free space for the parts and the assembled ISO, plus space for your virtual disk.
+
+On Windows, save **Join-Aurora-ISO.cmd** in that folder and double-click it. It checks each part's size, joins the parts in order and verifies the SHA-256 checksum before naming the ISO. If interrupted, use a fresh directory or move the incomplete `.partial` file aside before retrying.
+
+On Linux, download the companion `.sha256` file and run these commands in the download directory with no existing output ISO.
+
+```sh
+set -C
+cat Aurora-Polaris-1.0-amd64.iso.[0-9][0-9][0-9] > Aurora-Polaris-1.0-amd64.iso && sha256sum -c Aurora-Polaris-1.0-amd64.sha256
+```
+
+After verification, extract **Aurora-Polaris-VM-Kit.zip** beside the ISO and follow [INSTALL.md](https://github.com/Moosa0320/Aurora-OS/blob/main/INSTALL.md). Mount only the assembled ISO.
+
 ## 1. Install Polaris
 
 Use **Aurora-Polaris-1.0-amd64.iso** and follow [the installation guide](INSTALL.md). The previous Aurora-OS-1.0-amd64.iso was an earlier test build. Aurora-OS.iso was the RAM-only prototype. Use the new Polaris image for installations.

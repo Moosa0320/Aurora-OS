@@ -1,48 +1,55 @@
-# Aurora OS • Linux desktop and operating systems lab
+# Aurora OS 1.0 Polaris
 
-**Project handbook · Version 1.0 Polaris · 13 December 2026**
+Aurora is a Debian 13 desktop for exploring operating systems. Use its C++ and Qt interface to inspect Linux processes, edit files and compare scheduling and memory algorithms in a simulator.
 
-Aurora OS brings real Linux process management and interactive OS simulations into one desktop application. A student can inspect running processes, communicate with a child process, watch threads share a queue, and compare scheduling policies without modifying the Linux scheduler. Debian 13 supplies the kernel, users, drivers and filesystem. Aurora OS manages its own application panels inside one Qt window.
+**Moosa Shahid Raja, Fatima Batool and Manahil**
 
-![Aurora installed desktop](distribution/desktop.png)
+[Download installer](https://github.com/Moosa0320/Aurora-OS/releases/tag/v1.0.0) · [Installation guide](INSTALL.md) · [Project proposal](Aurora%20Proposal.pdf) · [Build the ISO](distribution/BUILD.md)
 
-## Download the installer
+![Aurora desktop running in VirtualBox](distribution/desktop.png)
 
-Open the [private Polaris release](https://github.com/Moosa0320/Aurora-OS/releases/tag/v1.0.0) while signed in. Expand **Assets** and download all 17 numbered files ending in `.iso.001` through `.iso.017` into one new folder. Keep the filenames unchanged. Allow 10 GB of free space for the parts and the assembled ISO, plus space for your virtual disk.
+## 1. Install or run Aurora
 
-On Windows, save **Join-Aurora-ISO.cmd** in that folder and double-click it. It checks each part's size, joins the parts in order and verifies the SHA-256 checksum before naming the ISO. If interrupted, use a fresh directory or move the incomplete `.partial` file aside before retrying.
+Sign in with a GitHub account that has access to [Moosa0320/Aurora-OS](https://github.com/Moosa0320/Aurora-OS). **Code → Download ZIP** gives you the source code. The bootable installer is under [Releases → v1.0.0 → Assets](https://github.com/Moosa0320/Aurora-OS/releases/tag/v1.0.0).
 
-On Linux, download the companion `.sha256` file and run these commands in the download directory with no existing output ISO.
+Use an x86-64 computer with virtualization enabled. Allow 10 GB for the downloads and assembled ISO on a filesystem that supports files over 4 GB. The new virtual disk can grow to 32 GiB. Set aside 3–4 GiB RAM for the guest.
 
-```sh
+### Windows and Oracle VirtualBox
+
+1. Install [VirtualBox](https://www.virtualbox.org/wiki/Downloads). Make a new folder for Aurora on a drive with enough space.
+2. Download **all 17 parts** from `.iso.001` through `.iso.017`, **Join-Aurora-ISO.cmd** and **Aurora-Polaris-VM-Kit.zip** into that folder. Keep their original filenames. If you already have GitHub CLI, run `gh auth login` once and double-click **Download-Aurora.cmd** instead. It downloads those files into **Polaris-download** beside the script.
+3. Run **Join-Aurora-ISO.cmd** in the folder containing the parts. Wait for **Verified ISO ready**. The script checks SHA-256 before creating `Aurora-Polaris-1.0-amd64.iso`. If interrupted, move the incomplete `.partial` file aside and retry. Replace any incomplete numbered part before retrying.
+4. Extract the VM kit so **Create Aurora VM.cmd** sits in the same folder as the assembled ISO. Run it once, check the new VM location and press **Y**. Keep this folder in place because it will contain the virtual disk.
+5. Choose **Try** for a temporary session or **Install Aurora OS 1.0** to keep files. In the installer, select only the **new empty 32 GiB virtual disk**. Erase disk destroys all data on the selected disk. Create your own username and password and leave automatic login off.
+6. After installation, shut down the guest. In VirtualBox open **Settings → Storage**, select the optical drive and remove the ISO. Keep the virtual disk attached. Start **Aurora OS 1.0 Polaris** and sign in. For future sessions, start this same VM.
+
+To check persistence, save a file in Aurora Editor, restart the VM and reopen it. If the boot menu offers installation again, check that the virtual DVD is empty.
+
+### VMware Workstation
+
+Use the same verified ISO. Extract the kit in a fresh folder beside it and open **Aurora-Polaris.vmx** with **Aurora-Blank.vmdk** in place. Power on, install as above, then disconnect the virtual CD/DVD before booting from disk. Never extract the blank disk over a working VM.
+
+### Linux hosts
+
+Download the numbered parts and the companion SHA-256 file into an empty folder. Run these commands there. Continue only if verification reports **OK**.
+
+```bash
 set -C
 cat Aurora-Polaris-1.0-amd64.iso.[0-9][0-9][0-9] > Aurora-Polaris-1.0-amd64.iso && sha256sum -c Aurora-Polaris-1.0-amd64.sha256
 ```
 
-After verification, extract **Aurora-Polaris-VM-Kit.zip** beside the ISO and follow [INSTALL.md](https://github.com/Moosa0320/Aurora-OS/blob/main/INSTALL.md). Mount only the assembled ISO.
+Follow the [manual VM settings and troubleshooting guide](https://github.com/Moosa0320/Aurora-OS/blob/main/INSTALL.md). VirtualBox BIOS installation, password login and persistence have been tested. VMware and UEFI remain unverified.
 
-## 1. Install Polaris
+### Run the desktop from source on Ubuntu 24.04
 
-Use **Aurora-Polaris-1.0-amd64.iso** and follow [the installation guide](INSTALL.md). The previous Aurora-OS-1.0-amd64.iso was an earlier test build. Aurora-OS.iso was the RAM-only prototype. Use the new Polaris image for installations.
-
-The desktop starts automatically inside LXQt. SDDM handles login with Linux PAM. The live session signs in automatically for installation. Leave automatic login unchecked in Calamares to require a password on your installed system. The account menu provides access to the underlying desktop, native file manager, terminal, logout, reboot and shutdown.
-
-![Aurora installer](distribution/installer.png)
-
-### Development preview
-
-**Persistent desktop** — On this Windows computer double-click **Aurora Desktop.cmd** in the project folder. The launcher uses the dedicated Ubuntu 24.04 WSL distribution **NovaOS-Dev** and its regular user **nova**. Wait for the chime, choose Guest and click **Enter desktop**. Double-click OS Lab on the desktop for the simulation dashboard. Preview.cmd also launches the native application. No Python runtime is required to play or demonstrate it.
-
-The launcher builds changed sources in ~/nova-build and uses the existing executable on subsequent launches. The first build may take several minutes. Keep the project files together. On this host the workspace is available through Windows Explorer at `\\wsl.localhost\NovaOS-Dev\home\nova\NovaOS`. Copy your work out of WSL before removing a distribution.
-
-**On another Ubuntu 24.04 computer** extract the source archive in a writable folder and run the following in a graphical session with a regular account that can install packages using sudo.
+Extract the current **Code → Download ZIP** archive. Open a terminal in the folder containing CMakeLists.txt in a graphical Ubuntu session. The first command installs dependencies using sudo, builds the application and runs tests. The second starts the desktop preview. Choose **Guest** and **Enter desktop**.
 
 ```bash
 bash install-ubuntu.sh
 bash launch.sh
 ```
 
-The installation script installs build tools, Qt Quick and Multimedia runtime modules, fonts and codecs, then builds and tests. Use it on a fresh Ubuntu installation. The configured NovaOS-Dev account already has the dependencies. For another WSL distribution with WSLg, run these commands inside Ubuntu. The Windows shortcut assumes the local distribution and username above.
+The preview runs as an application inside Ubuntu. For a full Linux installation with its own boot menu and login, follow the VM instructions above. The Windows preview shortcuts depend on the original developer’s WSL configuration.
 
 **Manual build with dependencies installed**
 

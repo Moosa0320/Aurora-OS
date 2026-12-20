@@ -2,6 +2,8 @@
 
 **Moosa, Fatima and Manahil · Installation guide for x86-64 virtual machines**
 
+Start with the [release download and ISO assembly steps](https://github.com/Moosa0320/Aurora-OS/releases/tag/v1.0.0).
+
 Use **Aurora-Polaris-1.0-amd64.iso** for a new installation. The older Aurora-OS.iso demo and its Boot Aurora.cmd launcher run entirely in memory. Keep the two images separate.
 
 ## 1. Choose your virtual machine

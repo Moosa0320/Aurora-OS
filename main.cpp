@@ -1,4 +1,5 @@
 #include "core.hpp"
+#include "SecurityLabBackend.hpp"
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
@@ -285,7 +286,9 @@ int main(int argc,char **argv){
     app.setApplicationVersion("1.0");
     if(app.arguments().contains("--services"))return serviceTest(app);
     Services backend;
+    SecurityLabBackend securityLab;
     QQmlApplicationEngine engine;
+    engine.rootContext()->setContextProperty("securityLab", &securityLab);
     engine.rootContext()->setContextProperty("backend",&backend);
     engine.load(QUrl("qrc:/Desktop.qml"));
     if(engine.rootObjects().isEmpty()) return 1;

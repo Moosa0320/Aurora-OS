@@ -8,6 +8,8 @@ Aurora is a Debian 13 desktop for exploring operating systems. Use its C++ and Q
 
 ![Aurora desktop running in VirtualBox](distribution/desktop.png)
 
+**Aurora Security Lab** adds live process inspection, two incident replay exercises and an evidence tutor. Install the [desktop update](SECURITY-LAB.md) on Polaris 1.0 or build the latest source to try it.
+
 ## 1. Install or run Aurora
 
 Sign in with a GitHub account that has access to [Moosa0320/Aurora-OS](https://github.com/Moosa0320/Aurora-OS). **Code → Download ZIP** gives you the source code. The bootable installer is under [Releases → v1.0.0 → Assets](https://github.com/Moosa0320/Aurora-OS/releases/tag/v1.0.0).

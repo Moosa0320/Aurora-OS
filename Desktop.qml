@@ -38,8 +38,8 @@ ApplicationWindow {
     property color tile: prefs.light?"#dde6f3":"#21314d"
     property color accent: prefs.light?"#006d69":"#76ecd3"
     property var hues: ["#75e6cb","#b4acff","#ffb78c","#fa99c5","#9dceff","#f1db80"]
-    property var names: ["Files","Terminal","Monitor","Editor","OS Lab","Processes","Calculator","Paint","Media","Games","Settings"]
-    property var sources: ["Files","Terminal","Monitor","Editor","Lab","Workers","Calculator","Paint","Media","Games","Preferences"]
+    property var names: ["Files","Terminal","Monitor","Editor","OS Lab","Processes","Calculator","Paint","Media","Games","Settings","Security Lab"]
+    property var sources: ["Files","Terminal","Monitor","Editor","Lab","Workers","Calculator","Paint","Media","Games","Preferences","SecurityLab"]
     property int highest: 1
     property int current: -1
     property int phase: 0
@@ -87,6 +87,8 @@ ApplicationWindow {
         }
         let lab=openApp(4)
         if(!lab || !lab.selfTest())passed=false
+        let security=openApp(11)
+        if(!security || !security.selfTest())passed=false
         if(!panels.itemAt(9).content.selfTest())passed=false
         if(!panels.itemAt(6).content.selfTest())passed=false
     }
@@ -174,7 +176,7 @@ ApplicationWindow {
             Column {
                 x:12;y:22;spacing:16
                 Repeater {
-                    model:[0,1,4]
+                    model:[0,1,4,11]
                     Rectangle {
                         width:78;height:68;radius:14;color:shortcut.containsMouse?"#44364969":"transparent"
                         Column {
@@ -198,8 +200,8 @@ ApplicationWindow {
                     property int appIndex:index
                     property bool opened:false
                     property bool zoom:false
-                    property real wantedW: appIndex===4?810:appIndex===6?410:680
-                    property real wantedH: appIndex===4?500:462
+                    property real wantedW: (appIndex===4||appIndex===11)?810:appIndex===6?410:680
+                    property real wantedH: (appIndex===4||appIndex===11)?540:462
                     property real px:(desk.width-width)/2+(appIndex%4-1)*26
                     property real py:(desk.height-height)/2+(appIndex%3-1)*24
                     property alias content:loader.item
@@ -260,13 +262,13 @@ ApplicationWindow {
             Row {id:dock;anchors.centerIn:parent;spacing:6
                 Repeater {model:names
                     Rectangle {
-                        width:Math.min(64,Math.floor((shell.width-90)/11));height:54;radius:13;color:hover.containsMouse||current===index?"#3b4e70":"transparent"
+                        width:Math.min(64,Math.floor((shell.width-90)/names.length));height:54;radius:13;color:hover.containsMouse||current===index?"#3b4e70":"transparent"
                         Column {anchors.centerIn:parent;spacing:2
                             AuroraIcon {kind:index;anchors.horizontalCenter:parent.horizontalCenter
                                 scale:hover.containsMouse?1.16:1
                                 Behavior on scale {NumberAnimation {duration:140}}
                             }
-                            LabelText {text:modelData;color:"white";font.pixelSize:11;anchors.horizontalCenter:parent.horizontalCenter}
+                            LabelText {text:index===11?"Security":modelData;color:"white";font.pixelSize:11;anchors.horizontalCenter:parent.horizontalCenter}
                         }
                         MouseArea {id:hover;anchors.fill:parent;hoverEnabled:true;cursorShape:Qt.PointingHandCursor;onClicked:openApp(index)}
                     }

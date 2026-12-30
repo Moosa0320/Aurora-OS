@@ -1,0 +1,24 @@
+LXQtPanel, #LXQtPanel {
+ border-image: url(@ASSETS@/bar.svg) 0 0 0 0 stretch stretch;
+ padding: 6px 13px 8px 13px;
+ color: #f4fbff;
+}
+LXQtPanel QToolButton, #QuickLaunch QToolButton, #TaskBar QToolButton {
+ background: transparent; border: none; border-radius: 7px;
+ padding: 3px 8px; color: #eff8ff;
+}
+LXQtPanel QToolButton:hover, #QuickLaunch QToolButton:hover {background: #275777;}
+LXQtPanel QToolButton:checked, #TaskBar QToolButton:checked, #TaskBar QToolButton:pressed {
+ background: #163b59; border-bottom: 3px solid #4ce3ff;
+}
+#MainMenu { qproperty-icon: url(@ASSETS@/14.png); margin-right: 8px; }
+#WorldClock {color: white; font-size: 15px; padding: 0px 6px;}
+LXQtPanel #BackgroundWidget {
+ background:qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 #174668,stop:1 #08223c);
+ border:1px solid #497794;
+ border-radius:14px;
+}
+LXQtPanel #MainMenu, #MainMenu > QToolButton, #MainMenu > QWidget {
+ background:transparent;
+ border:none;
+}

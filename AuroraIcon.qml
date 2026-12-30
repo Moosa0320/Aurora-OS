@@ -6,7 +6,7 @@ Canvas {
     onPaint:{
         let c=getContext("2d")
         c.reset();c.scale(width/40,height/40)
-        let tone=["#61edff","#71ffd1","#82baff","#ccafff","#a1ffec","#ffacdc","#9acaff","#ffbc85","#cb9bff","#93f4bb","#9ce2ff","#ffd180"][kind]
+        let tone=["#61edff","#71ffd1","#82baff","#ccafff","#a1ffec","#ffacdc","#9acaff","#ffbc85","#cb9bff","#93f4bb","#9ce2ff","#ffd180","#88ffff"][kind]
         let brush=c.createLinearGradient(0,0,40,40)
         brush.addColorStop(0,tone);brush.addColorStop(1,"#545bde")
         c.lineJoin="round";c.lineCap="round"
@@ -30,6 +30,7 @@ Canvas {
             case 7:path([7,32,11,20,21,16,25,20,21,29,7,32]);path([7,32,15,24]);path([21,16,29,7,34,12,25,20]);break
             case 8:circle(20,20,14);path([17,13,27,20,17,27],true);break
             case 9:path([5,28,9,13,14,11,26,11,31,13,35,28,31,30,25,24,15,24,9,30,5,28]);path([11,18,17,18]);path([14,15,14,21]);circle(25,19,1,true);circle(29,16,1,true);break
+            case 12:path([20,4,24,16,36,20,24,24,20,36,16,24,4,20,16,16,20,4]);break
             case 11:path([20,5,33,10,32,22,27,30,20,35,13,30,8,22,7,10,20,5]);path([14,20,18,24,26,15]);break
             case 10:circle(20,20,6);for(let i=0;i<6;i++){path([15,9,17,5,23,5,25,9,27,10,29.5,10.2]);c.translate(20,20);c.rotate(Math.PI/3);c.translate(-20,-20)}break
             }

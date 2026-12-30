@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="64" viewBox="0 0 1360 64" preserveAspectRatio="none">
+<defs>
+<linearGradient id="edge"><stop stop-color="#193c58"/><stop offset="1" stop-color="#1c4665"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#174366"/><stop offset=".5" stop-color="#10334f"/><stop offset="1" stop-color="#09243c"/></linearGradient>
+</defs>
+<rect width="1360" height="64" fill="url(#edge)"/>
+<rect x="11" y="7" width="1338" height="52" rx="14" fill="#0d2b44"/>
+<rect x="12.5" y="4.5" width="1335" height="50" rx="13" fill="url(#glass)" stroke="#497b98"/>
+<path d="M26 6H1334" stroke="#5d95ae" opacity=".35"/>
+</svg>

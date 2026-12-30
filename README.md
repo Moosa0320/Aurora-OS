@@ -6,9 +6,15 @@ Aurora is a Debian 13 desktop for exploring operating systems. Use its C++ and Q
 
 [Download installer](https://github.com/Moosa0320/Aurora-OS/releases/tag/v1.0.0) · [Installation guide](INSTALL.md) · [Project proposal](Aurora%20Proposal.pdf) · [Build the ISO](distribution/BUILD.md)
 
-![Aurora desktop running in VirtualBox](distribution/desktop.png)
+## Aurora Navy 1.2
 
-**Aurora Security Lab** adds live process inspection, two incident replay exercises and an evidence tutor. Install the [desktop update](SECURITY-LAB.md) on Polaris 1.0 or build the latest source to try it.
+[Download the desktop update](https://github.com/Moosa0320/Aurora-OS/releases/tag/v1.2.0-navy) · [Setup and offline AI](navy/README.md)
+
+Install Polaris 1.0 first, then apply Navy inside your VM. Launch individual apps, Security Lab, Aurora AI and pets directly from LXQt. The taskbar pins Files, Terminal, Editor and Security Lab.
+
+![Navy desktop in VirtualBox](navy/desktop.png)
+
+**Aurora Security Lab** adds live process inspection, two incident replay exercises and an evidence tutor. Navy includes the lab. See the [Security Lab exercises](SECURITY-LAB.md).
 
 ## 1. Install or run Aurora
 

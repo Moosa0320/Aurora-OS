@@ -63,7 +63,9 @@ static int echoChild(QString key){
 
 class Services : public QObject {
     Q_OBJECT
-    QProcess shell, helper;
+    QProcess shell, helper, inference;
+    QByteArray generated;
+    QString aiFolder = QDir::homePath() + "/.local/share/aurora-lx";
     QSharedMemory memory{"nova-"+QUuid::createUuid().toString(QUuid::Id128)};
     QFutureWatcher<QString> watcher;
     QTimer poll;
@@ -79,7 +81,33 @@ class Services : public QObject {
         if(!watcher.isRunning()) watcher.setFuture(QtConcurrent::run(snapshot));
     }
 public:
+    Q_SIGNAL void aiText(QString text, bool done);
+    Q_INVOKABLE bool hasAI() const {
+        return QFileInfo(aiFolder+"/infer").isExecutable() && QFileInfo::exists(aiFolder+"/model.gguf");
+    }
+    Q_INVOKABLE void cancelAI() { inference.kill(); }
+    Q_INVOKABLE void askAI(QString question) {
+        if (inference.state()!=QProcess::NotRunning) return;
+        generated.clear();
+        question.replace("<|", "< |");
+        const QString prompt = "<|im_start|>system\nYou are Aurora, a helpful Linux study assistant. Give short clear answers.<|im_end|>\n<|im_start|>user\n"
+            + question.left(1200) + "<|im_end|>\n<|im_start|>assistant\n";
+        inference.start(aiFolder+"/infer", {"-m",aiFolder+"/model.gguf","-n","180","input"});
+        inference.write(prompt.toUtf8());
+        inference.closeWriteChannel();
+    }
     Services() {
+        connect(&inference,&QProcess::readyReadStandardOutput,this,[this]{
+            generated+=inference.readAllStandardOutput();
+            emit aiText(QString::fromUtf8(generated),false);
+        });
+        connect(&inference,&QProcess::finished,this,[this](int code){
+            generated+=inference.readAllStandardOutput();
+            emit aiText(code && generated.isEmpty() ? "Generation stopped. Check the local runtime." : QString::fromUtf8(generated).trimmed(),true);
+        });
+        connect(&inference,&QProcess::errorOccurred,this,[this](QProcess::ProcessError err){
+            if(err==QProcess::FailedToStart)emit aiText(inference.errorString(),true);
+        });
         if(memory.create(sizeof(SharedStats)))std::memset(memory.data(),0,sizeof(SharedStats));
         QDir().mkpath(root+"/.Trash");
         connect(&watcher,&QFutureWatcher<QString>::finished,this,[this]{emit report(watcher.result());});
@@ -97,7 +125,7 @@ public:
     }
     ~Services(){
         workers(false);
-        for(auto p:{&helper,&shell}) if(p->state()!=QProcess::NotRunning){p->kill();p->waitForFinished(1000);}
+        for(auto p:{&helper,&shell,&inference}) if(p->state()!=QProcess::NotRunning){p->kill();p->waitForFinished(1000);}
         watcher.waitForFinished();
     }
     Q_INVOKABLE QString folder(){return root;}
@@ -290,7 +318,13 @@ int main(int argc,char **argv){
     QQmlApplicationEngine engine;
     engine.rootContext()->setContextProperty("securityLab", &securityLab);
     engine.rootContext()->setContextProperty("backend",&backend);
-    engine.load(QUrl("qrc:/Desktop.qml"));
+    const QStringList arguments=app.arguments();
+    const int flag=arguments.indexOf("--app");
+    bool valid=false;
+    int index=flag<0 ? -1 : arguments.value(flag+1).toInt(&valid);
+    if(flag>=0 && (!valid || index<0 || index>12)) return 2;
+    engine.rootContext()->setContextProperty("appIndexArg", index);
+    engine.load(QUrl(arguments.contains("--pet") ? "qrc:/Companion.qml" : "qrc:/Desktop.qml"));
     if(engine.rootObjects().isEmpty()) return 1;
     if(app.arguments().contains("--branding")){
         auto window=qobject_cast<QQuickWindow*>(engine.rootObjects().first());

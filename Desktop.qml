@@ -18,12 +18,19 @@ ApplicationWindow {
         pendingAction=tool
         confirmPower.open()
     }
-    flags: nativeSession ? Qt.Window | Qt.FramelessWindowHint : Qt.Window
-    visibility: nativeSession ? Window.Maximized : Window.Windowed
+    readonly property bool direct: appIndexArg >= 0
+    Component.onCompleted: {
+        if (direct) {
+            phase = 2
+            openApp(appIndexArg)
+        }
+    }
+    flags: nativeSession && !direct ? Qt.Window | Qt.FramelessWindowHint : Qt.Window
+    visibility: nativeSession && !direct ? Window.Maximized : Window.Windowed
     visible: true
-    width: 1240; height: 800
+    width: direct ? 880 : 1240; height: direct ? 540 : 800
     minimumWidth: nativeSession?760:850; minimumHeight: nativeSession?530:650
-    title: "Aurora OS • Desktop"
+    title: direct && current >= 0 ? names[current] : "Aurora OS • Desktop"
     Settings {
         id: prefs
         property bool light: false
@@ -38,8 +45,8 @@ ApplicationWindow {
     property color tile: prefs.light?"#dde6f3":"#21314d"
     property color accent: prefs.light?"#006d69":"#76ecd3"
     property var hues: ["#75e6cb","#b4acff","#ffb78c","#fa99c5","#9dceff","#f1db80"]
-    property var names: ["Files","Terminal","Monitor","Editor","OS Lab","Processes","Calculator","Paint","Media","Games","Settings","Security Lab"]
-    property var sources: ["Files","Terminal","Monitor","Editor","Lab","Workers","Calculator","Paint","Media","Games","Preferences","SecurityLab"]
+    property var names: ["Files","Terminal","Monitor","Editor","OS Lab","Processes","Calculator","Paint","Media","Games","Settings","Security Lab","Aurora AI"]
+    property var sources: ["Files","Terminal","Monitor","Editor","Lab","Workers","Calculator","Paint","Media","Games","Preferences","SecurityLab","Assistant"]
     property int highest: 1
     property int current: -1
     property int phase: 0
@@ -65,6 +72,11 @@ ApplicationWindow {
     function enter(){prefs.profile=profiles.currentText;phase=2}
     function notify(message) { notification=message; fade.restart() }
     function openApp(i) {
+        if (direct) {
+            current = i
+            standalone.source = sources[i] + ".qml"
+            return standalone.item
+        }
         let w=panels.itemAt(i)
         w.opened=true; w.visible=true; w.raisePanel()
         return w.content
@@ -101,7 +113,12 @@ ApplicationWindow {
         }
         boot.restart()
     }
-    onClosing: function(e) { if(!allowExit){e.accepted=false; power(false)} }
+    onClosing: function(e) {
+        if (direct) {
+            if (dirty) { e.accepted=false; notify("Save or discard your edits first") }
+            return
+        }
+        if(!allowExit){e.accepted=false; power(false)} }
     Connections { target: backend
         function onReport(data){readings=data}
         function onFolderChanged(){workspacePath=backend.folder()}
@@ -134,7 +151,7 @@ ApplicationWindow {
     }
     Signature {id:signature;anchors.centerIn:parent;visible:phase===0}
     Item {
-        anchors.fill: parent; visible: phase===2
+        anchors.fill: parent; visible: phase===2 && !direct
         Rectangle {
             height:44;width:parent.width;color:"#b510192f"
             Row {
@@ -287,6 +304,25 @@ ApplicationWindow {
             ComboBox {id:profiles;visible:phase===1;model:prefs.profiles.split("|");currentIndex:model.indexOf(prefs.profile);width:260;height:40;anchors.horizontalCenter:parent.horizontalCenter}
             Button {visible:phase===1;width:260;height:44;highlighted:true;anchors.horizontalCenter:parent.horizontalCenter;text:"Enter desktop  →";onClicked:shell.enter()}
             Shortcut {sequence:"Return";enabled:phase===1;onActivated:shell.enter()}
+        }
+    }
+    Rectangle {
+        anchors.fill: parent
+        visible: direct
+        color: shell.surface
+        Rectangle { width: parent.width; height: 3; color: shell.accent }
+        Loader {
+            id: standalone
+            anchors.fill: parent
+            anchors.margins: 14
+            anchors.topMargin: back.visible ? 50 : 14
+        }
+        Button {
+            id: back
+            visible: appIndexArg === 0 && current === 3
+            x: 12; y: 9
+            text: "<  Files"
+            onClicked: dirty ? notify("Save or discard your edits first") : openApp(0)
         }
     }
     Rectangle {visible:notification!=="";anchors.right:parent.right;anchors.rightMargin:18;y:55;radius:10;color:tile
